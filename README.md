@@ -18,6 +18,13 @@
 </p>
 
 <p>
+  <a href="https://huggingface.co/ArGoN1/sc-save"><img src="https://img.shields.io/badge/🤗_Models-ArGoN1%2Fsc--save-10B981?style=flat-square&labelColor=0D1117" alt="Hugging Face Models" /></a>
+  <a href="https://huggingface.co/spaces/ArGoN1/sc-save-demo"><img src="https://img.shields.io/badge/🤗_Demo_Space-sc--save--demo-0D9488?style=flat-square&labelColor=0D1117" alt="Hugging Face Demo Space" /></a>
+  <a href="https://huggingface.co/collections/ArGoN1/save-iclr-2026-multi-condition-single-cell-flow-matching-6b1ccf5a35749c569b38576b"><img src="https://img.shields.io/badge/🤗_Collection-SAVE_ICLR_2026-0F766E?style=flat-square&labelColor=0D1117" alt="Hugging Face Collection" /></a>
+  <a href="https://huggingface.co/papers/2604.16776"><img src="https://img.shields.io/badge/🤗_Paper-2604.16776-1F6F5B?style=flat-square&labelColor=0D1117" alt="Hugging Face Paper" /></a>
+</p>
+
+<p>
   <a href="https://github.com/fdu-wangfeilab/sc-save/stargazers"><img src="https://img.shields.io/github/stars/fdu-wangfeilab/sc-save?style=flat-square&labelColor=0D1117&color=10B981&logo=github" alt="GitHub Stars" /></a>
   <a href="https://github.com/fdu-wangfeilab/sc-save/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/fdu-wangfeilab/sc-save/ci.yml?branch=main&style=flat-square&label=CI&labelColor=0D1117" alt="CI Status" /></a>
   <a href="https://pypi.org/project/sc-save/"><img src="https://img.shields.io/pypi/dm/sc-save?style=flat-square&label=Downloads&labelColor=0D1117&color=0F766E" alt="PyPI Downloads" /></a>
@@ -33,6 +40,7 @@
 <p>
   <a href="#highlights">Highlights</a> &middot;
   <a href="#30-second-quickstart">30s Quickstart</a> &middot;
+  <a href="#pretrained-models-on-hugging-face">HF Models</a> &middot;
   <a href="#overview">Overview</a> &middot;
   <a href="#whats-new-in-v020-efficiency-memory--package-highlights">v0.2.0 Highlights</a> &middot;
   <a href="#key-results">Key Results</a> &middot;
@@ -52,7 +60,7 @@
   </a>
 </p>
 <p align="center">
-  <em>Watch the <a href="https://save.argonx.dev/#video">2:38 narrated overview video</a> &middot; Try the <a href="https://colab.research.google.com/github/fdu-wangfeilab/sc-save/blob/main/notebooks/SAVE_Quickstart_Tutorial.ipynb">Quickstart Tutorial in Colab</a> &middot; <a href="https://colab.research.google.com/github/fdu-wangfeilab/sc-save/blob/main/notebooks/SAVE_ICLR2026_Reproduce_Colab.ipynb">Reproduce ICLR 2026 Tables 1–5</a></em>
+  <em>Watch the <a href="https://save.argonx.dev/#video">2:38 narrated overview video</a> &middot; Explore the <a href="https://huggingface.co/spaces/ArGoN1/sc-save-demo">Hugging Face Demo Space</a> &middot; Download <a href="https://huggingface.co/ArGoN1/sc-save">Pretrained Models</a> &middot; Try the <a href="https://colab.research.google.com/github/fdu-wangfeilab/sc-save/blob/main/notebooks/SAVE_Quickstart_Tutorial.ipynb">Quickstart Tutorial in Colab</a> &middot; <a href="https://colab.research.google.com/github/fdu-wangfeilab/sc-save/blob/main/notebooks/SAVE_ICLR2026_Reproduce_Colab.ipynb">Reproduce ICLR 2026 Tables 1–5</a></em>
 </p>
 
 ## Highlights
@@ -83,6 +91,28 @@ transferred = model.transfer(blocks.adata, target_cond={"batch": "donor_1"}, inp
 ```
 
 See [Python API & Unified CLI Quickstart](#python-api--unified-cli-quickstart) for full `.save()`/`.load()`, `generate_like()`, and `sc-save` CLI usage, or jump straight to [What's New in v0.2.0](#whats-new-in-v020-efficiency-memory--package-highlights).
+
+## Pretrained Models on Hugging Face
+
+All five verified ICLR 2026 pretrained `SAVE.save()` bundles are hosted on the Hugging Face Hub alongside an interactive explorer Space and Collection:
+
+- **Model Hub:** [`ArGoN1/sc-save`](https://huggingface.co/ArGoN1/sc-save) (`heart/`, `pbmc/`, `lung_atlas/`, `lung_cancer/`, `pbmc_ifn/`)
+- **Interactive Demo Space:** [`ArGoN1/sc-save-demo`](https://huggingface.co/spaces/ArGoN1/sc-save-demo)
+- **HF Collection:** [SAVE (ICLR 2026) — Multi-Condition Single-Cell Flow Matching](https://huggingface.co/collections/ArGoN1/save-iclr-2026-multi-condition-single-cell-flow-matching-6b1ccf5a35749c569b38576b)
+- **HF Paper Page:** [`huggingface.co/papers/2604.16776`](https://huggingface.co/papers/2604.16776)
+
+```bash
+pip install sc-save huggingface_hub
+```
+
+```python
+from huggingface_hub import snapshot_download
+from sc_save import SAVE
+
+bundle_dir = snapshot_download(repo_id="ArGoN1/sc-save", allow_patterns=["heart/*"])
+model = SAVE.load(f"{bundle_dir}/heart", device="auto")
+gen = model.generate({"batch": "D1", "cell_type": "Atrial_Cardiomyocyte"}, n_cells=500, steps=20)
+```
 
 ---
 
