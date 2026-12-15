@@ -3,7 +3,7 @@
 <h1>SAVE: A Generalizable Framework for Multi-Condition Single-Cell Generation with Gene Block Attention</h1>
 
 <p>
-  <strong>Jiahao Li</strong>, Jiayi Dong, Peng Ye, Xiaochi Zhou, Haohai Lu, Fei Wang<sup>*</sup><br/>
+  <a href="https://argonx.dev"><strong>Jiahao Li</strong></a>, Jiayi Dong, Peng Ye, Xiaochi Zhou, Haohai Lu, Fei Wang<sup>*</sup><br/>
   <em>College of Computer Science and Artificial Intelligence, Fudan University</em>
 </p>
 
@@ -112,7 +112,7 @@ Five verified ICLR 2026 `SAVE.save()` bundles (`heart/`, `pbmc/`, `lung_atlas/`,
 from huggingface_hub import snapshot_download
 from sc_save import SAVE
 
-bundle_dir = snapshot_download(repo_id="ArGoN1/sc-save", allow_patterns=["heart/*"])
+bundle_dir = snapshot_download(repo_id="ArGoN1/sc-save", allow_patterns=["config.json", "heart/*"])
 model = SAVE.load(f"{bundle_dir}/heart", device="auto")
 gen = model.generate({"batch": "D1", "cell_type": "Atrial_Cardiomyocyte"}, n_cells=500, steps=20)
 ```
@@ -265,4 +265,4 @@ CHANGELOG.md          Release history
 }
 ```
 
-Released under the [MIT License](LICENSE).
+Released under the [MIT License](LICENSE) · Maintained by [Jiahao Li](https://argonx.dev) ([@l1jiahao](https://github.com/l1jiahao)).
