@@ -12,6 +12,7 @@
   <a href="https://arxiv.org/abs/2604.16776"><img src="https://img.shields.io/badge/arXiv-2604.16776-10B981?style=flat-square&labelColor=0D1117&logo=arxiv&logoColor=2DD4BF" alt="arXiv 2604.16776" /></a>
   <a href="https://save.argonx.dev"><img src="https://img.shields.io/badge/Project-Page-245D50?style=flat-square&labelColor=0D1117" alt="Project Page" /></a>
   <a href="https://pypi.org/project/sc-save/"><img src="https://img.shields.io/pypi/v/sc-save?style=flat-square&label=PyPI&labelColor=0D1117&color=0D9488&logo=pypi&logoColor=2DD4BF" alt="PyPI sc-save" /></a>
+  <a href="https://anaconda.org/conda-forge/sc-save"><img src="https://img.shields.io/conda/vn/conda-forge/sc-save?style=flat-square&label=conda-forge&labelColor=0D1117&color=10B981&logo=condaforge&logoColor=2DD4BF" alt="conda-forge sc-save" /></a>
   <a href="https://huggingface.co/ArGoN1/sc-save"><img src="https://img.shields.io/badge/HF-Models-10B981?style=flat-square&labelColor=0D1117&logo=huggingface&logoColor=2DD4BF" alt="Hugging Face Models" /></a>
   <a href="https://huggingface.co/spaces/ArGoN1/sc-save-demo"><img src="https://img.shields.io/badge/HF-Demo-0D9488?style=flat-square&labelColor=0D1117&logo=huggingface&logoColor=2DD4BF" alt="Hugging Face Demo Space" /></a>
   <a href="https://colab.research.google.com/github/fdu-wangfeilab/sc-save/blob/main/notebooks/SAVE_ICLR2026_Reproduce_Colab.ipynb"><img src="https://img.shields.io/badge/Colab-Run-1F6F5B?style=flat-square&labelColor=0D1117&logo=googlecolab&logoColor=2DD4BF" alt="Open in Colab" /></a>
@@ -71,8 +72,9 @@
 Requires **Python $\ge$ 3.10** and **PyTorch $\ge$ 2.2** (preserves existing CUDA PyTorch environments).
 
 ```bash
-pip install sc-save            # core Python API + CLI
-pip install "sc-save[all]"     # + [solvers], [viz], [bec], [datasets]
+pip install sc-save                      # core Python API + CLI (PyPI)
+pip install "sc-save[all]"               # + [solvers], [viz], [bec], [datasets]
+conda install -c conda-forge sc-save     # or via conda-forge / mamba
 ```
 
 From source: `uv sync --extra all` or `pip install -e ".[all]"`. Core generation uses pure-PyTorch OT-FM (`flow-matching`, `torchdiffeq`, and `flash-attn` are optional).

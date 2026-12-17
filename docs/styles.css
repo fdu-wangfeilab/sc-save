@@ -281,6 +281,13 @@ pre code {
   margin-bottom: 14px;
 }
 
+.install-bars {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 12px;
+  align-items: center;
+}
+
 .install-bar {
   display: inline-flex;
   flex-wrap: wrap;

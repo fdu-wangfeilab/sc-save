@@ -135,6 +135,8 @@
         "sameAs": [
           "https://github.com/fdu-wangfeilab/sc-save",
           "https://pypi.org/project/sc-save/",
+          "https://anaconda.org/conda-forge/sc-save",
+          "https://github.com/conda-forge/sc-save-feedstock",
           "https://huggingface.co/ArGoN1/sc-save",
           "https://huggingface.co/spaces/ArGoN1/sc-save-demo",
           "https://huggingface.co/collections/ArGoN1/save-iclr-2026-multi-condition-single-cell-flow-matching-6b1ccf5a35749c569b38576b"
@@ -270,6 +272,10 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
           PyPI sc-save v0.2.0
         </a>
+        <a class="btn btn-colab" href="https://anaconda.org/conda-forge/sc-save">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          conda-forge
+        </a>
         <a class="btn btn-colab" href="https://colab.research.google.com/github/fdu-wangfeilab/sc-save/blob/main/notebooks/SAVE_ICLR2026_Reproduce_Colab.ipynb">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
           Open in Colab
@@ -292,10 +298,17 @@
         </a>
       </div>
 
-      <div class="install-bar">
-        <span class="install-label">PyPI v0.2.0</span>
-        <code id="hero-pip-cmd">pip install sc-save</code>
-        <button class="copy-btn" type="button" data-copy-target="hero-pip-cmd" aria-live="polite">Copy</button>
+      <div class="install-bars">
+        <div class="install-bar">
+          <span class="install-label">PyPI v0.2.0</span>
+          <code id="hero-pip-cmd">pip install sc-save</code>
+          <button class="copy-btn" type="button" data-copy-target="hero-pip-cmd" aria-live="polite">Copy</button>
+        </div>
+        <div class="install-bar">
+          <span class="install-label">conda-forge</span>
+          <code id="hero-conda-cmd">conda install -c conda-forge sc-save</code>
+          <button class="copy-btn" type="button" data-copy-target="hero-conda-cmd" aria-live="polite">Copy</button>
+        </div>
       </div>
     </section>
 
@@ -885,20 +898,21 @@
 
       <div id="package" class="repro-spotlight">
         <div class="spotlight-topline">
-          <p class="eyebrow">sc-save v0.2.0 · PyPI Live &amp; Colab Verified</p>
+          <p class="eyebrow">sc-save v0.2.0 · PyPI &amp; conda-forge Live · Colab Verified</p>
           <span class="spotlight-status"><span aria-hidden="true"></span> 10/10 Primary Benchmarks Passed · 0 Regressions</span>
         </div>
-        <h3>Install via PyPI or reproduce all 5 ICLR 2026 tables in Colab</h3>
-        <p><code>sc-save v0.2.0</code> (<code>pip install sc-save</code> / <code>pip install "sc-save[all]"</code>) modularizes SAVE into the <code>sc_save</code> Python API and unified <code>sc-save</code> CLI with pure-PyTorch OT Flow Matching (<code>flow-matching</code> / <code>torchdiffeq</code> optional). Across Colab GPU validation, <code>v0.2.0</code> delivers <strong>1.87×–2.48× faster end-to-end</strong> runs and up to <strong>8.43× faster generation</strong> vs. the v1 Blackwell G4 baseline on dedicated A100, runs <strong>Tabula Muris</strong> (<code>196,311 × 22,400</code>) end-to-end inside <strong>52 GB host RAM</strong> on Colab L4, and passes all <strong>10/10</strong> primary ICLR 2026 benchmarks with <code>0.0</code> GPU reload diff.</p>
+        <h3>Install via PyPI or conda-forge, or reproduce all 5 ICLR 2026 tables in Colab</h3>
+        <p><code>sc-save v0.2.0</code> (<code>pip install sc-save</code>, <code>pip install "sc-save[all]"</code>, or <code>conda install -c conda-forge sc-save</code>) modularizes SAVE into the <code>sc_save</code> Python API and unified <code>sc-save</code> CLI with pure-PyTorch OT Flow Matching (<code>flow-matching</code> / <code>torchdiffeq</code> optional). Across Colab GPU validation, <code>v0.2.0</code> delivers <strong>1.87×–2.48× faster end-to-end</strong> runs and up to <strong>8.43× faster generation</strong> vs. the v1 Blackwell G4 baseline on dedicated A100, runs <strong>Tabula Muris</strong> (<code>196,311 × 22,400</code>) end-to-end inside <strong>52 GB host RAM</strong> on Colab L4, and passes all <strong>10/10</strong> primary ICLR 2026 benchmarks with <code>0.0</code> GPU reload diff.</p>
         <div class="spotlight-actions">
           <a class="btn btn-spotlight-primary" href="https://colab.research.google.com/github/fdu-wangfeilab/sc-save/blob/main/notebooks/SAVE_ICLR2026_Reproduce_Colab.ipynb">Launch Reproduce Colab <span aria-hidden="true">↗</span></a>
           <a class="btn btn-spotlight-ghost" href="https://colab.research.google.com/github/fdu-wangfeilab/sc-save/blob/main/notebooks/SAVE_Quickstart_Tutorial.ipynb">Quickstart Tutorial Colab <span aria-hidden="true">↗</span></a>
           <a class="btn btn-spotlight-ghost" href="https://pypi.org/project/sc-save/">PyPI (sc-save 0.2.0) <span aria-hidden="true">↗</span></a>
+          <a class="btn btn-spotlight-ghost" href="https://anaconda.org/conda-forge/sc-save">conda-forge (sc-save 0.2.0) <span aria-hidden="true">↗</span></a>
           <a class="btn btn-spotlight-ghost" href="https://github.com/fdu-wangfeilab/sc-save/blob/main/REPRODUCIBILITY.md">REPRODUCIBILITY.md <span aria-hidden="true">↗</span></a>
           <a class="btn btn-spotlight-ghost" href="https://github.com/fdu-wangfeilab/sc-save/blob/main/results/iclr2026_v2_colab_validation.json">v0.2.0 Validation JSON <span aria-hidden="true">↗</span></a>
         </div>
         <div class="spotlight-meta">
-          <span><strong>Release:</strong> <code>sc-save v0.2.0</code> (PyPI)</span>
+          <span><strong>Release:</strong> <code>sc-save v0.2.0</code> (PyPI &amp; conda-forge)</span>
           <span><strong>Validation:</strong> A100 80 GB &amp; L4 22 GB (52 GB RAM) vs. v1 Blackwell G4</span>
           <span><strong>Parity:</strong> 64 unit/API tests · <code>0.0</code> GPU reload diff</span>
         </div>
